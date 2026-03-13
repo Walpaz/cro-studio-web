@@ -1,0 +1,106 @@
+/* VARIABLES DE DISEÑO (Pág 3 PDF) */
+:root {
+    --profundidad: #092C3D;
+    --naturaleza: #2B7271;
+    --calidez: #C57A3E;
+    --luz: #EAC277;
+    --neutro: #F4F3F3;
+    --white: #ffffff;
+    --transition: all 0.4s ease;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--neutro);
+    color: #333;
+}
+
+/* NAVBAR STICKY */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.nav-logo { font-weight: 700; letter-spacing: 2px; color: var(--profundidad); }
+.nav-links { list-style: none; display: flex; gap: 30px; margin: 0; }
+.nav-links a { text-decoration: none; color: #666; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; transition: var(--transition); }
+.nav-links a:hover { color: var(--naturaleza); }
+
+/* HERO */
+.hero-header {
+    height: 80vh;
+    background: linear-gradient(rgba(9, 44, 61, 0.6), rgba(9, 44, 61, 0.6)), url("img/hero.jpg") center/cover fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(13, 1, 48);
+    text-align: center;
+}
+
+.hero-header h1 { font-size: clamp(2rem, 6vw, 4rem); letter-spacing: 12px; margin: 0; }
+
+/* SECCIONES GENERALES */
+section { max-width: 1100px; margin: auto; padding: 100px 20px; }
+h2 { text-transform: uppercase; letter-spacing: 3px; border-bottom: 2px solid var(--naturaleza); display: inline-block; margin-bottom: 40px; font-size: 1.2rem; }
+
+/* CITA */
+.main-quote { font-family: 'Libre Baskerville', serif; font-style: italic; font-size: 1.8rem; color: var(--profundidad); text-align: center; line-height: 1.5; }
+
+/* LÓGICA DEL SISTEMA */
+.system-logic { background: var(--white); border-radius: 8px; }
+.logic-container { display: flex; flex-direction: column; gap: 60px; }
+.logic-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+.step img { width: 100%; max-width: 140px; margin-bottom: 15px; }
+.step span { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+.logic-description { font-family: 'Libre Baskerville', serif; font-style: italic; border-left: 4px solid var(--calidez); padding-left: 20px; color: #555; }
+
+/* PROCESO Y GRID */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+figure { margin: 0; text-align: center; overflow: hidden; border-radius: 4px; }
+figure img { width: 100%; transition: var(--transition); filter: grayscale(100%); }
+figure:hover img { transform: scale(1.1); filter: grayscale(0%); }
+figcaption { margin-top: 15px; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; }
+
+/* COLORES */
+.colors { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.color-item { text-align: center; flex: 1; min-width: 120px; }
+.color { height: 120px; border-radius: 4px; margin-bottom: 10px; transition: var(--transition); }
+.color:hover { transform: translateY(-5px); }
+.c-profundidad { background: var(--profundidad); }
+.c-naturaleza { background: var(--naturaleza); }
+.c-calidez { background: var(--calidez); }
+.c-luz { background: var(--luz); }
+.c-neutro { background: #fff; border: 1px solid #ddd; }
+
+/* APLICACIONES */
+.app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+.app-card img { width: 100%; border-radius: 4px; display: block; }
+
+/* PROPÓSITO */
+.purpose { background: var(--profundidad); color: white; }
+.purpose h2 { color: var(--luz); border-color: var(--luz); }
+.purpose-text p { font-size: 1.2rem; line-height: 1.8; font-weight: 300; }
+.purpose-text strong { color: var(--luz); }
+
+/* FOOTER */
+footer { background: #051a25; color: rgba(255,255,255,0.7); text-align: center; padding: 60px 20px; font-size: 0.8rem; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar { padding: 15px 20px; flex-direction: column; gap: 10px; }
+    .nav-links { gap: 15px; font-size: 0.7rem; }
+    .logic-steps { grid-template-columns: 1fr; }
+    .main-quote { font-size: 1.3rem; }
+}
